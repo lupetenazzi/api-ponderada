@@ -63,6 +63,31 @@ class FigurinhaRepository:
         conn.close()
 
         return figurinha
+    
+    def update(self, id, figurinha):
+
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            UPDATE figurinhas
+            SET
+                numero = ?,
+                tipo = ?,
+                posicao = ?,
+                updated_at = ?
+            WHERE id = ?
+        """, 
+        (
+            figurinha.numero,
+            figurinha.tipo,
+            figurinha.posicao,
+            figurinha.updated_at,
+            id
+        ))
+
+        conn.commit()
+        conn.close()
 
     
     def delete(self, id):

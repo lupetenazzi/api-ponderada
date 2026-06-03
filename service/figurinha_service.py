@@ -72,6 +72,30 @@ class FigurinhaService:
         
         return figurinha
     
+    def update(self, id, data):
+
+        figurinha_existente = self.repository.get_by_id(id)
+
+        if figurinha_existente is None:
+            raise ValueError(
+              "figurinha não encontrada"
+            )
+
+        self.validate(data)
+
+        figurinha = Figurinha(
+            numero=data["numero"],
+            tipo=data["tipo"],
+            posicao=data["posicao"],
+            id=id,
+            created_at=figurinha_existente["created_at"],
+            updated_at=datetime.now().isoformat()
+        )
+
+        self.repository.update(id, figurinha)
+
+        return figurinha
+    
     def delete(self, id):
 
         figurinha = self.repository.get_by_id(id)

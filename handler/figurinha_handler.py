@@ -96,6 +96,44 @@ def get_figurinha_by_id(id):
             "error": str(error)
         }), 404
     
+@figurinha_bp.route(
+    "/figurinha/<int:id>",
+    methods=["PUT"]
+)
+
+def update_figurinha(id):
+
+    try:
+
+        data = request.get_json()
+
+        figurinha = service.update(
+            id,
+            data
+        )
+
+        return jsonify({
+            "id": figurinha.id,
+            "numero": figurinha.numero,
+            "tipo": figurinha.tipo,
+            "posicao": figurinha.posicao,
+            "created_at": figurinha.created_at,
+            "updated_at": figurinha.updated_at
+        }), 200
+
+    except ValueError as error:
+
+        mensagem = str(error)
+
+        if mensagem == "figurinha não encontrada":
+            return jsonify({
+                "error": mensagem
+            }), 404
+
+        return jsonify({
+            "error": mensagem
+        }), 400
+    
 
 @figurinha_bp.route(
     "/figurinha/<int:id>",
