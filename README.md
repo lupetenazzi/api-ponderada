@@ -51,7 +51,7 @@ No final a ideia era ter uma estrutura clara e modular, como exemplificado a seg
 │   ├── db.py
 │   ├── create_db.py
 │   └── figurinhas.db
-││
+│
 └── README.md
 ```
 
